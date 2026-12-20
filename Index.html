@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adora Shop - Balkan E-Commerce Storefront</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f9; color: #333; }
+    header { background: #ff5722; color: white; padding: 16px; text-align: center; }
+    .container { max-width: 1000px; margin: 20px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: white; padding: 16px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .price { color: #ff5722; font-weight: bold; font-size: 1.2em; }
+    button { background: #ff5722; color: white; border: none; padding: 10px 14px; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Adora Shop</h1>
+    <p>Open-Source Regional Marketplace UI</p>
+  </header>
+  <div class="container">
+    <div class="grid" id="product-list"></div>
+  </div>
+  <script>
+    const products = [
+      { name: "Wireless Earbuds Pro", price: "14.99 EUR" },
+      { name: "Smart Fitness Watch", price: "22.50 EUR" },
+      { name: "Portable Mini Blender", price: "18.00 EUR" },
+      { name: "LED Desk Lamp", price: "11.90 EUR" }
+    ];
+    const list = document.getElementById("product-list");
+    products.forEach(item => {
+      list.innerHTML += `
+        <div class="card">
+          <h3>${item.name}</h3>
+          <p class="price">${item.price}</p>
+          <button onclick="alert('Added ${item.name} to cart!')">Add to Cart</button>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
